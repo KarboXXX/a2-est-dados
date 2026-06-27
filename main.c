@@ -293,7 +293,7 @@ int main() {
     char filename[100], search_term[256];
 
     /* define stopwords comuns do português pra excluir da contagem */
-    const char* stopwords[] = {"o","a","os","as","de","do","da","em","um","uma","que","e"};
+    const char* stopwords[] = {"o","a","os","as","de","do","da","em","um","uma","que","e","é"};
     for (int i = 0; i < (int)(sizeof(stopwords)/sizeof(stopwords[0])); i++) {
         add_exclusion(exc_list, stopwords[i]);
     }

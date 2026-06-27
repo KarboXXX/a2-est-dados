@@ -3,3 +3,5 @@ arq2.txt
 main.o
 main
 word_freq
+avl.o
+hash.o

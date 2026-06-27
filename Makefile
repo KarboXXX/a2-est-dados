@@ -1,21 +1,23 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -O3
-TARGET = word_freq
+TARGET1 = avl
+TARGET2 = hash
 
-SRC = main.c
-OBJ = $(SRC:.c=.o)
+SRC = $(wildcard *.c)
+OBJ1 = avl.o
+OBJ2 = hash.o
 
-all: $(TARGET)
-$(TARGET): $(OBJ)
-	$(CC) $(CFLAGS) -o $(TARGET) $(OBJ)
+all: $(TARGET1) $(TARGET2)
+$(TARGET1): $(OBJ1)
+	$(CC) $(CFLAGS) -o $(TARGET1) $(OBJ1)
+
+$(TARGET2): $(OBJ2)
+	$(CC) $(CFLAGS) -o $(TARGET2) $(OBJ2)
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJ) $(TARGET)
-
-run: $(TARGET)
-	./$(TARGET)
+	rm -f $(OBJ1) $(OBJ2) $(TARGET1) $(TARGET2)
 
 .PHONY: all clean run
